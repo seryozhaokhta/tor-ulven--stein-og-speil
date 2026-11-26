@@ -50,4 +50,9 @@ watch(
     background: var(--background);
     color: var(--text-color);
 }
+
+/* в стихотворных фрагментах строки разделены переводом строки внутри абзаца */
+p {
+    white-space: pre-line;
+}
 </style>

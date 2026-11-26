@@ -25,6 +25,7 @@ import { ref, computed, watch, nextTick } from 'vue';
 import { useStore } from 'vuex';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
+import no from '../i18n/locales/no.json';
 
 const store = useStore();
 const { t, locale } = useI18n();
@@ -43,7 +44,7 @@ const isPanelOpen = computed({
     }
 });
 
-const sections = Array.from({ length: 126 }, (_, i) => ({ id: i }));
+const sections = Array.from({ length: no.sections.length }, (_, i) => ({ id: i }));
 
 function getSectionTitle(id) {
     return t(`sections.${id}.title`);

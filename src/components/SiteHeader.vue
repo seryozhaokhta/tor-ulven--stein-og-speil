@@ -30,7 +30,6 @@ function setLang(l) {
     <RouterLink to="/" class="brand">Stein og speil</RouterLink>
 
     <nav class="links" :class="{ open: menuOpen }">
-      <RouterLink to="/">{{ t.home }}</RouterLink>
       <RouterLink to="/norwegian-original">{{ t.original }}</RouterLink>
       <RouterLink to="/translation">{{ t.translation }}</RouterLink>
     </nav>

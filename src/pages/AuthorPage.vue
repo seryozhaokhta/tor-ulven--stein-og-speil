@@ -41,13 +41,13 @@ useHead({
 .author { max-width: var(--measure); margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 1.5rem) 5rem; }
 .portrait { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; filter: grayscale(1); border-radius: .3rem; }
 h1 { font-weight: 400; font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 1.6rem 0 .4rem; }
-.lead { font-family: var(--serif); font-size: 1.2rem; line-height: 1.5; color: var(--text); }
+.lead { font-family: var(--sans); font-size: 1.2rem; line-height: 1.5; color: var(--text); }
 h2 { font-weight: 500; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 2.4rem 0 .6rem; }
-p { font-family: var(--serif); font-size: 1.08rem; line-height: 1.62; margin: 0 0 .8rem; }
+p { font-family: var(--sans); font-size: 1.08rem; line-height: 1.62; margin: 0 0 .8rem; }
 blockquote {
-  font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1.6;
+  font-family: var(--sans); font-style: italic; font-size: 1.05rem; line-height: 1.6;
   margin: .4rem 0 1rem; padding-left: 1rem; border-left: 2px solid var(--line); color: var(--muted);
 }
-.biblio { list-style: none; padding: 0; margin: 0; font-family: var(--serif); }
+.biblio { list-style: none; padding: 0; margin: 0; font-family: var(--sans); }
 .biblio li { padding: .25rem 0; border-bottom: 1px solid var(--line); }
 </style>

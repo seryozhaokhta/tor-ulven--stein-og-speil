@@ -1,91 +1,36 @@
-<!-- src/App.vue -->
+<script setup>
+import { computed, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import { useHead } from '@unhead/vue';
+import SiteHeader from './components/SiteHeader.vue';
+import { useSettings, loadSettings } from './composables/useSettings.js';
 
-<template>
-  <v-app :class="themeClass">
-    <HeaderSection @toggle-theme="toggleTheme" />
-    <v-main>
-      <v-container fluid>
-        <router-view />
-      </v-container>
-    </v-main>
-    <FooterSection @toggle-panel="togglePanel" />
-    <ContentSection :isOpen="isPanelOpen" />
-  </v-app>
-</template>
+onMounted(loadSettings);
 
-<script>
-import HeaderSection from './components/HeaderSection.vue';
-import FooterSection from './components/FooterSection.vue';
-import ContentSection from './components/ContentSection.vue';
+const route = useRoute();
+const { uiLang } = useSettings();
+// язык страницы: у текстов — язык текста, у остальных — выбранный язык интерфейса
+const lang = computed(() => route.meta.lang || uiLang.value);
 
-export default {
-  name: 'App',
-  components: {
-    HeaderSection,
-    FooterSection,
-    ContentSection
-  },
-  data() {
-    return {
-      isPanelOpen: false,
-      isDarkTheme: false,
-    };
-  },
-  computed: {
-    themeClass() {
-      return this.isDarkTheme ? 'dark' : '';
-    }
-  },
-  methods: {
-    togglePanel() {
-      this.isPanelOpen = !this.isPanelOpen;
-    },
-    toggleTheme() {
-      this.isDarkTheme = !this.isDarkTheme;
-      document.documentElement.setAttribute('data-theme', this.isDarkTheme ? 'dark' : 'light');
-    }
-  }
-}
+useHead({
+  htmlAttrs: { lang: computed(() => (lang.value === 'ru' ? 'ru' : 'nb')) },
+  titleTemplate: (t) => (t ? `${t} — Tor Ulven, «Stein og speil»` : 'Tor Ulven — Stein og speil'),
+  meta: [{ name: 'theme-color', content: '#e9e9e9' }],
+});
 </script>
 
+<template>
+  <a class="skip" href="#main">{{ lang === 'ru' ? 'К тексту' : 'Til innholdet' }}</a>
+  <SiteHeader :lang="lang" />
+  <main id="main">
+    <RouterView />
+  </main>
+</template>
+
 <style>
-:root {
-  --background: #ffffff;
-  --text-color: #000000;
+.skip {
+  position: absolute; left: .5rem; top: -3rem; z-index: 100;
+  background: var(--text); color: var(--bg); padding: .4rem .8rem; border-radius: .4rem;
 }
-
-[data-theme='dark'] {
-  --background: #000000;
-  --text-color: #ffffff;
-}
-
-body {
-  background: var(--background);
-  color: var(--text-color);
-  margin: 0;
-  padding: 0;
-  height: 100%;
-}
-
-html,
-body,
-#app {
-  height: 100%;
-}
-
-.v-application {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.v-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.v-container {
-  flex: 1;
-}
+.skip:focus { top: .5rem; }
 </style>

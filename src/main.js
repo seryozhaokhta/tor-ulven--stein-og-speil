@@ -1,25 +1,15 @@
-// src/main.js
+import { ViteSSG } from 'vite-ssg';
+import App from './App.vue';
+import { routes } from './routes.js';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/inter/wght-italic.css';
+import './styles/base.css';
 
-import { createApp } from "vue";
-import { MotionPlugin } from '@vueuse/motion';
-import App from "./App.vue";
-import router from "./router";
-import i18n from "./i18n";
-import vuetify from "./plugins/vuetify";
-import store from "./store";
-import "vuetify/styles";
-import "@mdi/font/css/materialdesignicons.css";
-import "./assets/styles.css";
-
-const app = createApp(App);
-
-app.use(router);
-app.use(i18n);
-app.use(vuetify);
-app.use(store);
-
-document.documentElement.setAttribute("data-theme", "light");
-
-app.use(MotionPlugin);
-
-app.mount("#app");
+export const createApp = ViteSSG(App, {
+  routes,
+  scrollBehavior(to, from, saved) {
+    if (saved) return saved;
+    if (to.hash) return { el: to.hash, top: 64, behavior: from.path === to.path ? 'smooth' : 'auto' };
+    return { top: 0 };
+  },
+});

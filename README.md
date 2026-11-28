@@ -1,24 +1,22 @@
-# tor-ulven-stein-og-speil
+# Tor Ulven — Stein og speil
 
-## Project setup
+Норвежский подлинник книги Тура Ульвена «Stein og speil. Mixtum compositum» (Gyldendal, 1995) и её русский перевод «Камень и зеркало», с комментарием.
+
+Сайт: https://tor-ulven-stein-og-speil.vercel.app
+
+## Как устроено
+
+- Vue 3 + Vite, страницы заранее отрисовываются в HTML (`vite-ssg`), поэтому текст виден поисковикам и открывается без ожидания скриптов.
+- `src/data/no.json`, `src/data/ru.json` — текст книги: 129 фрагментов, `sections[].body` — абзацы. Курсив размечен как `*…*`, строки стихов разделены `\n`.
+- `src/data/commentary.json` — комментарий к фрагментам (номер фрагмента → список заметок); тот же, что в EPUB.
+- `src/data/author.js`, `src/data/ui.js` — страница автора и строки интерфейса.
+- `public/download/` — EPUB для скачивания.
+
+## Команды
+
 ```
 npm install
+npm run dev      # локальный сервер с горячей перезагрузкой
+npm run build    # сборка в dist/
+npm run preview  # просмотр собранного сайта
 ```
-
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
-
-### Compiles and minifies for production
-```
-npm run build
-```
-
-### Lints and fixes files
-```
-npm run lint
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).

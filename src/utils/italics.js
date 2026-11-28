@@ -1,14 +1,11 @@
-// src/utils/italics.js
-
-// Splits a paragraph into plain and italic segments. Italics are marked in the
-// locale JSON as *text*, following the typography of the printed book.
+// Курсив в данных размечен как *текст*, по типографике книги.
 export function splitItalics(text) {
-    return text
-        .split(/(\*[^*]+\*)/)
-        .filter((part) => part !== '')
-        .map((part) =>
-            part.startsWith('*') && part.endsWith('*') && part.length > 2
-                ? { text: part.slice(1, -1), italic: true }
-                : { text: part, italic: false }
-        );
+  return text
+    .split(/(\*[^*]+\*)/)
+    .filter((part) => part !== '')
+    .map((part) =>
+      part.length > 2 && part.startsWith('*') && part.endsWith('*')
+        ? { text: part.slice(1, -1), italic: true }
+        : { text: part, italic: false }
+    );
 }

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tor-ulven-stein-og-speil.vercel.app/sitemap.xml
